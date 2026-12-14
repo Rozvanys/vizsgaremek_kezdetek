@@ -11,3 +11,22 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+
+model Beteg {
+  id Int @id @default(autoincrement())
+  nev String 
+  szuletesiDatum DateTime
+  tajSzam String //@unique
+  mentes Mentes[]
+}
+
+model Mentes {
+  id Int @id @default(autoincrement())
+  azonosito String //@unique
+  felveteHelye String
+  panasz String
+  idopont DateTime
+  beteg Beteg @relation(fields: [betegId], references: [id])
+  betegId Int
+}
